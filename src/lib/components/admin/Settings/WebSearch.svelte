@@ -49,7 +49,8 @@
 		'yandex',
 		'youcom',
 		'linkup',
-		'openserp'
+		'openserp',
+		'webrouter'
 	];
 	let webLoaderEngines = [
 		'playwright',
