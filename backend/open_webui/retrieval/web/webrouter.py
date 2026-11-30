@@ -11,9 +11,8 @@ def search_webrouter(
 ) -> list[SearchResult]:
     """Search using WebRouter and return the results as a list of SearchResult objects.
 
-    WebRouter needs no API key: without one it searches through its keyless backends.
-    Provider keys it finds in the environment, such as TAVILY_API_KEY or EXA_API_KEY,
-    add those backends and fall back between them when one fails.
+    WebRouter uses only its keyless backends. Provider keys in the server's
+    environment or other engines' settings are not used.
 
     Args:
         query (str): The query to search for
@@ -23,7 +22,7 @@ def search_webrouter(
     Returns:
         A list of SearchResult objects.
     """
-    with WebRouter() as router:
+    with WebRouter(use_environment=False) as router:
         response = router.search(query, max_results=count, data_apis=False)
 
     results = [{'url': result.url, 'title': result.title, 'snippet': result.description} for result in response.results]
