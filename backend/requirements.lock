@@ -221,6 +221,7 @@ anyio==4.16.0 \
     #   httpx2
     #   langsmith
     #   mcp
+    #   nimble-python
     #   openai
     #   pycrdt
     #   sse-starlette
@@ -1305,6 +1306,7 @@ distro==1.9.0 \
     # via
     #   anthropic
     #   langsmith
+    #   nimble-python
     #   openai
 docstring-parser==0.18.0 \
     --hash=sha256:292510982205c12b1248696f44959db3cdd1740237a968ea1e2e7a900eeb2015 \
@@ -2078,9 +2080,12 @@ httpx==0.28.1 \
     #   chromadb
     #   ddgs
     #   huggingface-hub
+    #   nimble-python
     #   openai
     #   qdrant-client
+    #   tavily-python
     #   weaviate-client
+    #   webrouter
 httpx2==2.16.0 \
     --hash=sha256:0d54c98128e8f2ff7fbbde0fca8c359e5f032edeaaaac443cdb7f31f685bcd7f \
     --hash=sha256:fd2c5d7909e8d86fe92d53020c310ca0e4e431b838c207c5754b9bbf0308d49a
@@ -2997,6 +3002,10 @@ narwhals==2.28.0 \
     --hash=sha256:1f69d6385ec30e2fa6e1fdeb37c562ecabd0f713f6f3e3b58a668c5c9df9567f \
     --hash=sha256:2d9860c80d6610820826e94c6e42ce4b1d92d89cdd479586e652a8d211dab345
     # via scikit-learn
+nimble-python==1.6.0 \
+    --hash=sha256:b0f0700232e19d45e59dd24fd748c5b0f9bd796520aa878e3a2ef2c7ef82a2d1 \
+    --hash=sha256:f746b55244034e2ec427ed04c8fe0a5ff8f05d78e4a0e94ffa6870493b90734f
+    # via webrouter
 ninja==1.13.2 \
     --hash=sha256:09de9ab04f7352f51570c73fd4913acb1e6c24be0a72cd8b80243d4d3ed04925 \
     --hash=sha256:0e083700470c02ca154a855ae6d692d03564f5064cae52e113896f9ccc078418 \
@@ -4476,10 +4485,12 @@ pydantic==2.13.4 \
     #   langsmith
     #   mcp
     #   mcp-types
+    #   nimble-python
     #   openai
     #   pydantic-settings
     #   qdrant-client
     #   weaviate-client
+    #   webrouter
 pydantic-core==2.46.4 \
     --hash=sha256:00c603d540afdd6b80eb39f078f33ebd46211f02f33e34a32d9f053bba711de0 \
     --hash=sha256:0186750b482eefa11d7f435892b09c5c606193ef3375bcf94aa00ae6bfb66262 \
@@ -4775,6 +4786,7 @@ python-dateutil==2.9.0.post0 \
     # via
     #   botocore
     #   elasticsearch
+    #   icalendar
     #   kubernetes
     #   opensearch-py
     #   pandas
@@ -5142,6 +5154,7 @@ requests==2.34.2 \
     #   rapidocr
     #   requests-oauthlib
     #   requests-toolbelt
+    #   tavily-python
     #   tiktoken
     #   youtube-transcript-api
 requests-oauthlib==2.0.0 \
@@ -5595,6 +5608,7 @@ sniffio==1.3.1 \
     #   elastic-transport
     #   elasticsearch
     #   langsmith
+    #   nimble-python
     #   openai
 socksio==1.0.0 \
     --hash=sha256:95dc1f15f9b34e8d7b16f06d74b8ccf48f609af32ab33c608d08761c5dcbb1f3 \
@@ -5698,6 +5712,10 @@ starsessions==2.2.1 \
     --hash=sha256:8097b33d70017b2d2331307f0ea923620b5bfb847118d2e5872805d0c1c16f83 \
     --hash=sha256:ce5e4448d9bf2c76222e56cd099ad92d22313e8a4def612e22b71a122cc11da0
     # via -r requirements.txt
+tavily-python==0.8.5 \
+    --hash=sha256:1795965c3ffe5654856244d637daa816a4ee947aca57d0588b731c69e75e71fe \
+    --hash=sha256:f8d2880f5aa67cf3ee2eb1f7c9336ea50dc331eb1e406688391badb0140599a7
+    # via webrouter
 tenacity==9.2.1 \
     --hash=sha256:9e56f17539296baab7beabb08b92f6ee3d7be92d8be72d763360677c2ad6580e \
     --hash=sha256:a606b5c808d0cded4a359d5b9932d867ff2a6a6b64d37350260fd01bbdf83839
@@ -5766,7 +5784,9 @@ tiktoken==0.13.0 \
     --hash=sha256:eaaaef47c2406277181d2086484c317bf7fc433e2d5d03ff94f56b0dcec87471 \
     --hash=sha256:ed5a30027cb4d8c7ca8b273d4766f3db3cf58fad9e9f3b1a68a351ffb54873d5 \
     --hash=sha256:fc1c44cd37b43fc46bae593129164f4f281e82ea116b57a85aa81bda57eafc94
-    # via -r requirements.txt
+    # via
+    #   -r requirements.txt
+    #   tavily-python
 tokenizers==0.22.2 \
     --hash=sha256:143b999bdc46d10febb15cbffb4207ddd1f410e2c755857b5a0797961bbdc113 \
     --hash=sha256:1a62ba2c5faa2dd175aaeed7b15abf18d20266189fb3406c5d0550dd34dd5f37 \
@@ -5850,11 +5870,13 @@ typing-extensions==4.16.0 \
     #   grpcio
     #   httpx2
     #   huggingface-hub
+    #   icalendar
     #   langchain-core
     #   langchain-protocol
     #   langsmith
     #   mcp
     #   mcp-types
+    #   nimble-python
     #   openai
     #   opentelemetry-api
     #   opentelemetry-exporter-otlp-proto-grpc
@@ -5876,6 +5898,7 @@ typing-extensions==4.16.0 \
     #   sqlalchemy
     #   starlette
     #   typing-inspection
+    #   webrouter
 typing-inspection==0.4.5 \
     --hash=sha256:7f16c411e7930dc79596d42ab44672a3fe5f60eb34b781a1647e7872363120c7 \
     --hash=sha256:bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39
@@ -6231,6 +6254,10 @@ wcwidth==0.9.4 \
 weaviate-client==4.20.3 \
     --hash=sha256:0d9eaff8ec556af1b0c10a245ed08e07c8656ce7f224c65b1e76c0e6635191f3 \
     --hash=sha256:5998701ef9c7f025c8d034bf5f3048db47d55ad304bb073d5fdce0bd4198bc1b
+    # via -r requirements.txt
+webrouter==0.17.0 \
+    --hash=sha256:019e78759eb39cc8283574b0f75e1309ca5cd0740a730dba3f0949fe8220c276 \
+    --hash=sha256:01e6465642c0ad24303424720e135692cabf152799b32e1761bea98fdcd54eb9
     # via -r requirements.txt
 websocket-client==1.9.2 \
     --hash=sha256:0fcb57545848be86992e128218fd96dd87a6769ffdb1a968dff79632b85604d0 \

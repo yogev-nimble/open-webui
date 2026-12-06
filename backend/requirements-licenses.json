@@ -582,6 +582,12 @@
   "url": "https://pypi.org/project/hyperframe/"
  },
  {
+  "name": "icalendar",
+  "version": "7.3.0",
+  "license": "BSD-2-Clause",
+  "url": "https://pypi.org/project/icalendar/"
+ },
+ {
   "name": "idna",
   "version": "3.20",
   "license": "BSD-3-Clause",
@@ -802,6 +808,12 @@
   "version": "2.28.0",
   "license": "MIT",
   "url": "https://pypi.org/project/narwhals/"
+ },
+ {
+  "name": "nimble_python",
+  "version": "1.6.0",
+  "license": "Apache Software License",
+  "url": "https://pypi.org/project/nimble-python/"
  },
  {
   "name": "ninja",
@@ -1530,6 +1542,12 @@
   "url": "https://pypi.org/project/starsessions/"
  },
  {
+  "name": "tavily-python",
+  "version": "0.8.5",
+  "license": "MIT License",
+  "url": "https://pypi.org/project/tavily-python/"
+ },
+ {
   "name": "tenacity",
   "version": "9.2.1",
   "license": "Apache-2.0",
@@ -1648,6 +1666,12 @@
   "version": "4.20.3",
   "license": "BSD 3-clause",
   "url": "https://pypi.org/project/weaviate-client/"
+ },
+ {
+  "name": "webrouter",
+  "version": "0.17.0",
+  "license": "Apache-2.0",
+  "url": "https://pypi.org/project/webrouter/"
  },
  {
   "name": "websocket-client",

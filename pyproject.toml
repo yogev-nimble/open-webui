@@ -113,6 +113,7 @@ dependencies = [
 
     "pydub==0.25.1",
     "ddgs==9.14.4",
+    "webrouter==0.17.0",
 
     "googleapis-common-protos==1.75.0",
     "google-cloud-storage==3.9.0",

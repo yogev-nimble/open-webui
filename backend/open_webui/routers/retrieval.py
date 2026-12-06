@@ -118,6 +118,7 @@ from open_webui.retrieval.web.sougou import search_sougou
 from open_webui.retrieval.web.staan import search_staan
 from open_webui.retrieval.web.tavily import search_tavily
 from open_webui.retrieval.web.utils import get_web_loader
+from open_webui.retrieval.web.webrouter import search_webrouter
 from open_webui.retrieval.web.yacy import search_yacy
 from open_webui.retrieval.web.yandex import search_yandex
 from open_webui.retrieval.web.ydc import search_youcom
@@ -2474,6 +2475,13 @@ async def search_web(
             config['web.search.domain.filter_list'],
             concurrent_requests=config['web.search.concurrent_requests'],
             backend=config['web.search.ddgs_backend'],
+        )
+    elif engine == 'webrouter':
+        return await asyncio.to_thread(
+            search_webrouter,
+            query,
+            config['web.search.result_count'],
+            config['web.search.domain.filter_list'],
         )
     elif engine == 'tavily':
         if config['web.search.tavily_api_key']:
