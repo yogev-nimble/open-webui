@@ -59,7 +59,8 @@
 		'tavily',
 		'exa',
 		'microsoft_web_iq',
-		'external'
+		'external',
+		'webrouter'
 	];
 
 	let webConfig: any = null;

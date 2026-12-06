@@ -500,6 +500,65 @@ class SafeExaLoader(BaseLoader, RateLimitMixin):
             yield doc
 
 
+class SafeWebRouterLoader(BaseLoader, RateLimitMixin):
+    """Load pages through WebRouter's keyless extract backends.
+
+    Provider keys in the server's environment or other engines' settings are not used.
+    """
+
+    def __init__(
+        self,
+        web_paths: Union[str, Sequence[str]],
+        timeout: Optional[str] = None,
+        verify_ssl: bool = True,
+        trust_env: bool = False,
+        requests_per_second: Optional[float] = None,
+        continue_on_failure: bool = True,
+    ):
+        self.web_paths = [web_paths] if isinstance(web_paths, str) else list(web_paths)
+        try:
+            request_timeout = float(timeout)
+        except (TypeError, ValueError):
+            request_timeout = 60
+        self.timeout = request_timeout if math.isfinite(request_timeout) and request_timeout > 0 else 60
+        self.requests_per_second = requests_per_second
+        self.last_request_time = None
+        self.continue_on_failure = continue_on_failure
+
+    def lazy_load(self) -> Iterator[Document]:
+        from web_router import WebRouter
+        from web_router.exceptions import WebRouterError
+
+        loaded = 0
+        with WebRouter(use_environment=False) as router:
+            for url in self.web_paths:
+                self._sync_wait_for_rate_limit()
+                try:
+                    response = router.extract(url, timeout=self.timeout, data_apis=False)
+                except WebRouterError as e:
+                    log.warning('WebRouter web loader could not load %s (%s)', url, type(e).__name__)
+                    if not self.continue_on_failure:
+                        raise ValueError(f'WebRouter web loader could not load {url}') from None
+                    continue
+
+                for document in response.documents:
+                    if not document.content.strip():
+                        continue
+                    metadata = {'source': url}
+                    if document.title:
+                        metadata['title'] = document.title
+                    loaded += 1
+                    yield Document(page_content=document.content, metadata=metadata)
+
+        if not loaded:
+            raise ValueError('WebRouter web loader could not load any page content')
+
+    async def alazy_load(self) -> AsyncIterator[Document]:
+        docs = await run_in_threadpool(lambda: list(self.lazy_load()))
+        for doc in docs:
+            yield doc
+
+
 class URLProcessingMixin:
     async def _verify_ssl_cert(self, url: str) -> bool:
         """Verify SSL certificate for a URL."""
@@ -1254,6 +1313,10 @@ def get_web_loader(
             except ValueError:
                 pass
 
+    if engine == 'webrouter':
+        WebLoaderClass = SafeWebRouterLoader
+        web_loader_args['timeout'] = web_loader_timeout
+
     if engine == 'external':
         WebLoaderClass = ExternalWebLoader
         web_loader_args['external_url'] = cfg('web.loader.external_web_loader_url')
@@ -1272,5 +1335,5 @@ def get_web_loader(
     else:
         raise ValueError(
             f'Invalid WEB_LOADER_ENGINE: {engine}. '
-            "Please set it to 'safe_web', 'playwright', 'firecrawl', 'tavily', 'exa', 'external', or 'microsoft_web_iq'."
+            "Please set it to 'safe_web', 'playwright', 'firecrawl', 'tavily', 'exa', 'external', 'microsoft_web_iq', or 'webrouter'."
         )
